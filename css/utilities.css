@@ -1,174 +1,71 @@
-/* ?This is where reusable styling of this template will be. 
-   !Will contain things like:
-   * Button styling
-   * Background color styling
-   * padding and margin
-*/
-
 .container {
-  max-width: var(--width-medium);
-  margin: 0 auto;
-  padding: 1rem 2rem;
+  width: min(var(--max-width), 92%);
+  margin-inline: auto;
 }
 
-h1::selection,
-h2::selection {
-  color: #111;
-  background: var(--primary-color);
-}
-
-/* Buttons */
 .btn {
-  display: inline-block;
-  padding: 0.75rem 1.9rem;
-  border-radius: 30px;
-  text-transform: uppercase;
-  font-size: 0.82rem;
-  transition: 0.3s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
 }
 
 .btn-primary {
-  background: var(--primary-color);
-  color: #000000;
+  background: var(--primary);
+  color: var(--primary-ink);
 }
 
 .btn-secondary {
-  margin: 5px 0;
-  background-color: var(--bg-secondary);
-  color: var(--bg-primary);
+  background: var(--surface);
+  border-color: var(--border);
 }
 
-/* add hover to resume button */
-.btn-primary:hover {
-  background: var(--secondary-color);
+.theme-switch {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
 }
 
-/* Dark mode toggle */
-#switch {
-  display: none;
+.theme-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
 }
 
-.toggle-icons {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.slider {
+  position: absolute;
+  inset: 0;
+  background: #ccd3df;
+  border-radius: 30px;
   cursor: pointer;
+  transition: 0.2s ease;
 }
 
-.toggle-icons>img {
-  transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-  width: 30px;
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: 3px;
+  border-radius: 50%;
+  background: #fff;
+  transition: 0.2s ease;
 }
 
-.moon {
-  transform: rotate(10deg);
+.theme-switch input:checked + .slider {
+  background: #586175;
 }
 
-#switch:checked+.toggle-icons .moon {
-  transform: rotate(250deg);
+.theme-switch input:checked + .slider::before {
+  transform: translateX(20px);
 }
-
-#switch:checked+.toggle-icons .sun {
-  transform: rotate(100deg);
-}
-
-/* Header Container */
-.header-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin-top: 8rem;
-  padding: 1rem;
-}
-
-.header-container>div {
-  margin-top: 1rem;
-}
-
-.content-text {
-  text-align: center;
-  margin: 2.5rem 0;
-  margin-top: -3px;
-}
-
-.content-text h2 {
-  font-size: 3rem;
-  line-height: 1.2;
-  transition: 0.2s ease-in-out;
-}
-
-.content-text p {
-  padding: 0.5rem;
-  margin: 0 auto;
-  max-width: 700px;
-}
-
-/* Project cards */
-.card {
-  padding: 1rem;
-  background: var(--card-background);
-  color: #ffffff;
-  border-radius: 5px;
-  transition: 0.4s ease-in-out;
-  cursor: pointer;
-}
-
-.card a {
-  color: #ffffff;
-  transition: 0.25s ease-in-out;
-  font-size: 1.1rem;
-  margin-right: 0.3rem;
-}
-
-.card a:hover {
-  color: var(--primary-color);
-}
-
-.card:hover {
-  box-shadow: inset 0 100px 1000px 10px rgba(0, 0, 0, 0.8);
-}
-
-.card:hover .project-info {
-  opacity: 1;
-}
-
-/* Project Images */
-
-/* project 1 */
-.card:nth-child(1) {
-  background: url(../assets/project/project-one.png) center center/cover;
-}
-
-/* Project 2 */
-.card:nth-child(2) {
-  background: url(../assets/project/project-two.png) center center/cover;
-}
-
-/* Project 3 */
-.card:nth-child(3) {
-  background: url(../assets/project/project-three.png) center center/cover;
-}
-
-.card:nth-child(4) {
-  background: url(../assets/project/project-four.png) center center/cover;
-}
-
-/* Media Queries */
-@media (max-width: 768px) {
-  .header-container {
-    margin-top: 7rem;
-    text-align: center;
-  }
-
-  .content-text h2 {
-    font-size: 2.5rem;
-  }
-}
-
-
-.header-container
-{
-  padding: 5rem;
-}
-
